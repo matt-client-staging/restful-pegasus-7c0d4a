@@ -1,0 +1,1993 @@
+/* Local Figma fonts keep the page looking the same without a web font service. */
+@font-face {
+  font-family: "Scheherazade-New";
+  src: url("./fonts/Scheherazade-New-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Scheherazade-New";
+  src: url("./fonts/Scheherazade-New-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("./fonts/Switzer-Light.otf") format("opentype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("./fonts/Switzer-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("./fonts/Figtree-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("./fonts/Figtree-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --burgundy: #774243;
+  --cream: #f5efe6;
+  --card-sand: #e6e0d5;
+  --gold: #e8d7ad;
+  --body-gray: #545352;
+  --divider: rgba(45, 45, 45, 0.15);
+  --hover-accent: #a16869;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--cream);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: #111;
+  background: var(--cream);
+  font-family: "Switzer", Arial, sans-serif;
+  /* Switzer Light is the site's regular text weight. */
+  font-weight: 300;
+  /* Keep a clear default size for text without a local font-size rule. */
+  font-size: 16px;
+}
+
+/* One shared style for body paragraphs; special display text gets its own class. */
+p {
+  margin: 0;
+  color: #111;
+  font-size: clamp(14.5px, 4vw, 38px);
+  line-height: 1.5;
+}
+
+/* Keep Chrome from shifting the scroll threshold as the sticky menu shrinks. */
+main {
+  overflow-anchor: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Mobile is the base layout: a compact header and a vertically stacked hero. */
+.hours-bar {
+  display: flex;
+  height: 4.55vw;
+  min-height: 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 3.69vw;
+  background: #050505;
+  color: #fff;
+  font-size: clamp(10px, 2.5vw, 14px);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.hours-divider {
+  width: 1px;
+  height: 40%;
+  background: rgb(255 255 255 / 75%);
+}
+
+.site-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  height: 16.85vw;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 8.6vw;
+  background: var(--burgundy);
+  transition:
+    height 220ms ease,
+    background-color 220ms ease,
+    backdrop-filter 220ms ease;
+}
+
+/* The navigation sticks below the statement banner and becomes a smaller glass bar. */
+.site-navigation.is-sticky {
+  height: 16.85vw;
+  min-height: 56px;
+  background-color: rgba(245, 239, 230, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Let the logo keep growing as mobile viewports get wider. */
+.site-logo {
+  width: 44.1vw;
+  height: auto;
+  transition: width 220ms ease, filter 220ms ease;
+}
+
+.site-navigation.is-sticky .site-logo {
+  width: 44.1vw;
+  filter: brightness(0) saturate(100%);
+}
+
+.nav-links {
+  display: none;
+}
+
+.nav-links .is-current {
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-links > span,
+.nav-links > a {
+  display: flex;
+  color: inherit;
+  text-decoration: none;
+  height: 100%;
+  align-items: center;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.nav-links > span:hover,
+.nav-links > span:focus-visible,
+.nav-links > a:hover,
+.nav-links > a:focus-visible {
+  color: #d8b2b3;
+}
+
+.nav-links .is-current::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 8rem;
+  height: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  content: "";
+  transition: background-color 160ms ease;
+}
+
+.nav-links .is-current:hover::before,
+.nav-links .is-current:focus-visible::before {
+  background-color: #d8b2b3;
+}
+
+.menu-button {
+  display: flex;
+  width: max(16.85vw, 56px);
+  height: max(16.85vw, 56px);
+  flex: 0 0 max(16.85vw, 56px);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  /* Expand the target around the icon's previous center point. */
+  transform: translateX(max(4px, calc(8.425vw - 24px)));
+}
+
+.site-navigation.is-sticky .menu-button {
+  width: max(16.85vw, 56px);
+  height: max(16.85vw, 56px);
+  flex-basis: max(16.85vw, 56px);
+  transform: translateX(max(4px, calc(8.425vw - 24px)));
+  color: #000;
+}
+
+.menu-button:hover .menu-icon {
+  color: #d8b2b3;
+}
+
+.menu-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.menu-icon {
+  display: block;
+  width: clamp(30px, 5.5vw, 42px);
+  max-width: none;
+  height: auto;
+  color: inherit;
+  transition: color 200ms ease;
+}
+
+.site-navigation.is-sticky .nav-links {
+  color: #000;
+}
+
+.site-navigation.is-sticky .menu-icon {
+  color: #000;
+}
+
+.site-navigation.is-sticky .nav-links .is-current,
+.site-navigation.is-sticky .nav-links > span:hover,
+.site-navigation.is-sticky .nav-links > span:focus-visible,
+.site-navigation.is-sticky .nav-links > a:hover,
+.site-navigation.is-sticky .nav-links > a:focus-visible {
+  color: #774243;
+}
+
+.site-navigation.is-sticky .nav-links .is-current::before,
+.site-navigation.is-sticky .nav-links .is-current:hover::before,
+.site-navigation.is-sticky .nav-links .is-current:focus-visible::before {
+  background-color: #774243;
+}
+
+.site-navigation.is-sticky .menu-button:hover .menu-icon,
+.site-navigation.is-sticky .menu-button:focus-visible .menu-icon {
+  color: #774243;
+}
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - 21.4vw);
+  overflow: hidden;
+  background: var(--burgundy);
+  color: #fff;
+}
+
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/hero-bg.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: inherit;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 9.95vw;
+  padding-left: 8.6vw;
+}
+
+/* The photo frame grows with the viewport; its portrait and gold border scale inside it. */
+.hero-image-frame {
+  position: relative;
+  width: 80.85vw;
+  flex: 0 0 auto;
+  aspect-ratio: 325 / 294;
+}
+
+.photo-border {
+  position: absolute;
+  top: 7.97%;
+  left: 0;
+  width: 95.15%;
+  height: 89.93%;
+  border: 2.4px solid var(--gold);
+}
+
+/* The photo's position inside the frame. Slides and the pause button fill this box. */
+.hero-photo {
+  position: absolute;
+  top: 0.65%;
+  left: 4.97%;
+  width: 95.03%;
+  height: 92.77%;
+
+  /* Pause button: the visible icon size and its gap from the photo's corner. */
+  --toggle-icon: clamp(24px, 4.15vw, 36px);
+  --toggle-gap: clamp(10px, 2.7vw, 24px);
+  /* The tappable area never drops below 44px, even when the icon is smaller. */
+  --toggle-target: max(44px, var(--toggle-icon));
+}
+
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  object-fit: cover;
+  transition: opacity 2000ms ease-in-out;
+}
+
+.hero-portrait.is-top {
+  z-index: 2;
+}
+
+.hero-portrait.is-under {
+  z-index: 1;
+}
+
+.hero-portrait.is-fading-out {
+  opacity: 0;
+}
+
+/* Shared pause/play button: used on the hero photo and under the testimonials. */
+.pause-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+.pause-toggle[hidden] {
+  display: none;
+}
+
+/* Show only the icon for the action the button will perform next. */
+.pause-toggle:not(.is-paused) .is-play,
+.pause-toggle.is-paused .is-pause {
+  visibility: hidden;
+}
+
+/* Hero version: sits in the photo's bottom-left corner. */
+.slideshow-toggle {
+  position: absolute;
+  z-index: 3;
+  /* Offset the larger tap area so the icon itself sits at the chosen gap. */
+  bottom: calc(var(--toggle-gap) - (var(--toggle-target) - var(--toggle-icon)) / 2);
+  left: calc(var(--toggle-gap) - (var(--toggle-target) - var(--toggle-icon)) / 2);
+  width: var(--toggle-target);
+  height: var(--toggle-target);
+  color: #fff;
+  /* A soft shadow keeps the white icon readable over light photos. */
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 100%));
+}
+
+.slideshow-toggle:hover {
+  color: var(--hover-accent);
+}
+
+.slideshow-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+/* Inline SVG icons (see the sprite at the top of index.html); they take the text colour. */
+.slideshow-icon {
+  grid-area: 1 / 1;
+  width: var(--toggle-icon);
+  height: var(--toggle-icon);
+  color: inherit;
+}
+
+.hero-copy {
+  width: 82.3vw;
+  max-width: 600px;
+  padding: 4.98vw 0 9.95vw;
+}
+
+.hero-heading {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 19.15vw;
+  margin: 0;
+  font-weight: 400;
+}
+
+.heading-main {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: #fff;
+  font-family: "Scheherazade-New", Georgia, serif;
+  font-size: clamp(52.146px, 16.509vw, 137.477px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.heading-script {
+  position: absolute;
+  z-index: 0;
+  top: 69%;
+  left: calc(1.63% - 0.5rem);
+  display: block;
+  height: clamp(80px, 24.88vw, 207px);
+  max-width: 85%;
+  /* Keep the artwork's top edge aligned with the old text line box. */
+  transform: translateY(calc(7.835vw - 50%));
+  /* Keep the SVG's artwork proportions and prevent accidental image selection. */
+  width: auto;
+  object-fit: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hero-description {
+  margin: 21.14vw 0 12.44vw;
+  color: #fff;
+  font-size: clamp(16px, 4.975vw, 42px);
+  line-height: 1.5;
+}
+
+.hero-description strong {
+  font-weight: 500;
+}
+
+.cta-visual {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 20.6875rem;
+  height: clamp(56px, 11.64vw, 64px);
+  align-items: center;
+  background: var(--burgundy);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.cta-visual:hover {
+  background-color: var(--hover-accent);
+}
+
+.cta-visual span {
+  margin-left: clamp(24px, 5.29vw, 35px);
+  font-size: clamp(16px, 3.33vw, 24px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cta-visual img {
+  position: absolute;
+  top: 50%;
+  right: 8.2%;
+  width: clamp(32px, 5.5vw, 48px);
+  height: auto;
+  transform: translateY(-50%);
+  transition: transform 200ms ease;
+}
+
+.cta-visual:hover img {
+  transform: translate(5px, -50%);
+}
+
+/* Latest News follows the hero layout, with a shorter landscape photo. */
+.latest-news {
+  margin-block: clamp(4rem, 9vw, 9rem);
+  padding-block: 9.95vw;
+  background: var(--cream);
+  color: #111;
+}
+
+.latest-news-content {
+  /* The section owns the vertical spacing; keep the hero's side inset. */
+  padding: 0 0 0 8.6vw;
+}
+
+.latest-news-image-frame {
+  position: relative;
+  width: 80.85vw;
+  flex: 0 0 auto;
+  aspect-ratio: 712 / 636;
+}
+
+.latest-news-photo-border {
+  position: absolute;
+  top: 7.2%;
+  left: 0;
+  width: 76.5%;
+  height: 80%;
+  border: 2.4px solid #ddcca1;
+}
+
+.latest-news-image {
+  position: absolute;
+  top: 0;
+  left: 9.4%;
+  width: 90.6%;
+  height: 78.6%;
+  object-fit: cover;
+}
+
+.latest-news-copy {
+  display: flex;
+  width: 82.3vw;
+  max-width: 600px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7vw;
+  padding: 1.5vw 0 0;
+}
+
+.latest-news-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vw;
+}
+
+.latest-news-kicker {
+  color: var(--burgundy);
+  font-family: "Switzer", Arial, sans-serif;
+  font-size: clamp(12px, 3.2vw, 17px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.latest-news-title {
+  margin: 0;
+  color: #111;
+  font-family: "Scheherazade-New", Georgia, serif;
+  font-size: clamp(2.785rem, 12.444vw, 5.333rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.latest-news-body {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 4vw;
+}
+
+.latest-news-body strong {
+  font-weight: 500;
+}
+
+.latest-news-cta {
+  width: 100%;
+  max-width: 42rem;
+}
+
+.latest-news-cta span {
+  margin-left: clamp(12px, 4vw, 20px);
+  font-size: clamp(10.5px, 2.85vw, 14px);
+}
+
+.latest-news-cta img {
+  right: 5%;
+  width: clamp(22px, 5.5vw, 32px);
+}
+
+/* Keep the testimonial centered while its quote and background change together. */
+.testimonials {
+  display: flex;
+  min-height: clamp(19rem, 28.8vh, 26rem);
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background-color: #d8e3cf;
+  transition: background-color 700ms ease;
+}
+
+.testimonial-content {
+  position: relative;
+  display: flex;
+  width: min(100%, 100rem);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.testimonial-quotation-mark {
+  width: clamp(2.5rem, 4vw, 4rem);
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+/* Stacking the quotes lets the outgoing and incoming lines crossfade. */
+.testimonial-quote-stage {
+  display: grid;
+  width: 100%;
+}
+
+.testimonial-quote {
+  grid-area: 1 / 1;
+  align-self: center;
+  width: 100%;
+  max-width: 100rem;
+  margin: 0 auto;
+  color: #111;
+  font-family: "Scheherazade-New", Georgia, serif;
+  font-size: clamp(1.629rem, 2.934vw, 2.934rem);
+  font-weight: 500;
+  letter-spacing: -0.03rem;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 650ms ease,
+    transform 650ms ease;
+}
+
+.testimonial-quote.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimonial-footer {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  /* The gap and pause button are sized in em, so they follow this text size. */
+  gap: 0.7em;
+  margin-top: clamp(1.75rem, 3vw, 3.5rem);
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+}
+
+.testimonial-attribution {
+  color: #111;
+  line-height: 1.5;
+}
+
+/* Testimonial version: a small black icon that scales with the attribution text. */
+.testimonial-toggle {
+  position: relative;
+  --toggle-icon: 0.9em;
+  width: var(--toggle-icon);
+  height: var(--toggle-icon);
+  flex: 0 0 auto;
+  color: #111;
+  /* Buttons don't pick up the surrounding text size unless told to. */
+  font-size: inherit;
+}
+
+/* Invisible padding gives a 44px tap area without moving the text beside it. */
+.testimonial-toggle::before {
+  position: absolute;
+  inset: min(0px, calc((100% - 44px) / 2));
+  content: "";
+}
+
+.testimonial-toggle:hover {
+  opacity: 0.6;
+}
+
+.testimonial-toggle:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 4px;
+}
+
+@media (max-width: 874px) {
+  .testimonial-quotation-mark {
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-footer {
+    margin-top: 1rem;
+  }
+}
+
+.benefits {
+  background: var(--card-sand);
+}
+
+.benefit-grid {
+  /* Flexbox wraps the cards on mobile and forms one row at wider widths. */
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.benefit-card {
+  display: flex;
+  min-width: 0;
+  min-height: 50.8vw;
+  flex: 0 0 50%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8vw 1vw;
+  text-align: center;
+}
+
+.benefit-card:nth-child(odd) {
+  border-right: 1px solid var(--divider);
+}
+
+.benefit-card:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--divider);
+}
+
+.benefit-card h2 {
+  max-width: 100%;
+  margin: 0 0 5.2vw;
+  color: #111;
+  font-family: "Scheherazade-New", Georgia, serif;
+  font-size: clamp(16.592px, 5.570vw, 46.221px);
+  font-weight: 500;
+  letter-spacing: -0.03rem;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+.benefit-card p {
+  width: 100%;
+  max-width: none;
+  color: #565453;
+  font-size: clamp(11px, 3.4vw, 28.5px);
+  line-height: 1.4;
+  /* The explicit breaks below keep every description to exactly three lines. */
+  white-space: nowrap;
+}
+
+/* Tablet (and small desktop): keep the desktop-style two-column hero. */
+@media (min-width: 875px) and (max-width: 1279px) {
+  html {
+    /* A fixed root lets rem-sized content grow with browser zoom. */
+    font-size: 9.25px;
+  }
+
+  p {
+    font-size: 1.85rem;
+    line-height: 1.5;
+  }
+
+  .hours-bar {
+    height: 2.3125rem;
+    min-height: 0;
+    gap: 1.875rem;
+    font-size: 1.11rem;
+  }
+
+  .site-navigation {
+    height: 10.3125rem;
+    min-height: 0;
+    padding-inline: 5.4rem;
+  }
+
+  .site-navigation.is-sticky {
+    height: 8rem;
+  }
+
+  .site-logo {
+    width: 22.49rem;
+  }
+
+  .site-navigation.is-sticky .site-logo {
+    width: 22.49rem;
+  }
+
+  .menu-button {
+    width: 10.3125rem;
+    height: 10.3125rem;
+    flex-basis: 10.3125rem;
+    transform: translateX(calc(5.15625rem - 24px));
+  }
+
+  .site-navigation.is-sticky .menu-button {
+    width: 10.3125rem;
+    height: 8rem;
+    flex-basis: 10.3125rem;
+    transform: translateX(calc(5.15625rem - 24px));
+  }
+
+  .nav-links {
+    position: static;
+    display: flex;
+    width: min(61.5rem, 47.3vw);
+    height: 100%;
+    align-items: stretch;
+    justify-content: space-between;
+    transform: none;
+    color: #fff;
+    font-family: "Figtree", Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.25rem, 1.1vw, 1.514rem);
+    white-space: nowrap;
+  }
+
+  .menu-icon {
+    width: 3.9rem;
+    max-width: none;
+  }
+
+  .hero {
+    height: 59.8rem;
+    min-height: 0;
+    background: var(--cream);
+    color: #111;
+  }
+
+  .hero-texture {
+    right: auto;
+    /* Shrink in the same proportion as the hero image's tablet offset. */
+    width: clamp(33.4rem, calc(31.85vw + 3.26rem), 47.3rem);
+    background-position: left center;
+    background-size: 100% 100%;
+  }
+
+  .hero-content {
+    display: flex;
+    width: min(110.2rem, 100%);
+    /* Use the hero's full height so this row can sit at its vertical center. */
+    height: 100%;
+    min-height: 0;
+    align-items: center;
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .hero-image-frame {
+    width: 40.4%;
+    max-width: none;
+    /* Move from 12% at 875px to 17% at 1279px. */
+    margin-left: clamp(12%, calc(16.9vw - 4.64rem), 17%);
+    aspect-ratio: 0.923;
+  }
+
+  .photo-border {
+    top: 6.1%;
+    left: -8.25%;
+    width: 76.5%;
+    height: 93.9%;
+    border: 3px solid var(--gold);
+  }
+
+  .hero-photo {
+    top: 0;
+    left: 0.3%;
+    width: 89.5%;
+    height: 93%;
+    --toggle-icon: 2.4rem;
+    --toggle-gap: 1.4rem;
+  }
+
+  .hero-copy {
+    display: flex;
+    max-width: none;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 38%;
+    margin-left: 1.7%;
+    padding: 0;
+  }
+
+  .hero-heading {
+    /* Title size; the script line is placed relative to it so their gap keeps
+       the same proportions as the window narrows. */
+    --heading-size: clamp(7.229rem, 7.111vw, 8.2rem);
+    height: 14.486rem;
+  }
+
+  .heading-main {
+    color: #111;
+    font-size: var(--heading-size);
+  }
+
+  .heading-script {
+    /* Proportions taken from the widest tablet layout, where --heading-size is 8.2rem. */
+    top: calc(var(--heading-size) * 0.5689);
+    left: calc(1.4% - 0.5rem);
+    height: calc(var(--heading-size) * 1.4634);
+    transform: none;
+  }
+
+  .hero-description {
+    /* Use the remaining viewport width so the paragraph stays on-screen. */
+    width: min(105%, 38vw);
+    margin: 5.163rem 0;
+    color: #111;
+    font-size: 2.162rem;
+    line-height: 1.5;
+  }
+
+  .cta-visual {
+    width: 24rem;
+    max-width: 100%;
+    height: 5.6rem;
+    max-height: none;
+  }
+
+  .cta-visual span {
+    margin-left: 2.2rem;
+    font-size: 1.73rem;
+  }
+
+  .cta-visual img {
+    width: 3.5rem;
+    max-width: none;
+  }
+
+  .latest-news {
+    display: flex;
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .latest-news-content {
+    height: auto;
+    min-height: 0;
+    margin-block: 0;
+    align-self: center;
+    /* Let the image and copy share a common top edge inside the centered row. */
+    align-items: stretch;
+  }
+
+  .latest-news-image-frame {
+    width: 40.4%;
+    max-width: none;
+    align-self: flex-start;
+    margin-left: clamp(12%, calc(16.9vw - 4.64rem), 17%);
+  }
+
+  .latest-news-photo-border {
+    top: 6.1%;
+    left: -8.25%;
+    width: 76.5%;
+    height: 91.4%;
+    border-width: 3px;
+  }
+
+  .latest-news-image {
+    left: 0.3%;
+    width: 90%;
+    height: 90%;
+  }
+
+  .latest-news-copy {
+    width: 42%;
+    max-width: none;
+    margin-left: 1.7%;
+    gap: 3.3rem;
+    /* Stretch the copy to the row height and keep its CTA at the bottom edge. */
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .latest-news-heading-group {
+    gap: 0.8rem;
+  }
+
+  .latest-news-kicker {
+    font-size: 1.3rem;
+  }
+
+  .latest-news-title {
+    font-size: clamp(4.978rem, 5.926vw, 7.111rem);
+  }
+
+  .latest-news-body {
+    gap: 2.5rem;
+  }
+
+  .latest-news-cta {
+    width: 42rem;
+    max-width: 100%;
+    height: 5.6rem;
+  }
+
+  .latest-news-cta span {
+    margin-left: 2rem;
+    font-size: 1.45rem;
+  }
+
+  .latest-news-cta img {
+    width: 2.7rem;
+  }
+
+  .benefits {
+    min-height: 17.44rem;
+  }
+
+  .benefit-grid {
+    width: 79%;
+    margin-inline: auto;
+    flex-wrap: nowrap;
+  }
+
+  .benefit-card {
+    flex: 1 1 25%;
+    min-height: 17.1rem;
+    padding: 0 0.25rem;
+  }
+
+  .benefit-card:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .benefit-card:not(:last-child) {
+    position: relative;
+  }
+
+  .benefit-card:not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 1px;
+    height: 4.2rem;
+    transform: translateY(-50%);
+    background: var(--divider);
+    content: "";
+  }
+
+  .benefit-card:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .benefit-card h2 {
+    margin-bottom: 1.3rem;
+    font-size: 2.142rem;
+  }
+
+  .benefit-card p {
+    font-size: clamp(12px, 1.15vw, 1.485rem);
+    line-height: 1.4;
+  }
+
+}
+
+/* Desktop: one fixed rem scale keeps the page responsive to browser zoom. */
+@media (min-width: 1280px) {
+  html {
+    /* Scale smoothly from 75% at 1280px to the reference size at 1920px. */
+    font-size: clamp(9px, calc(3px + 0.46875vw), 12px);
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 2.2rem;
+  }
+
+  .hours-bar {
+    height: 2.3125rem;
+    min-height: 0;
+    gap: 1.875rem;
+    font-size: clamp(10px, 0.96rem, 11.52px);
+  }
+
+  .site-navigation {
+    height: 10.3125rem;
+    min-height: 0;
+    padding-inline: 9.6875rem;
+  }
+
+  .site-navigation.is-sticky {
+    height: 8rem;
+  }
+
+  .site-logo {
+    width: 22.44rem;
+    max-width: none;
+  }
+
+  .site-navigation.is-sticky .site-logo {
+    width: 22.44rem;
+  }
+
+  .menu-button {
+    width: 10.3125rem;
+    height: 10.3125rem;
+    flex-basis: 10.3125rem;
+    transform: translateX(calc(5.15625rem - 24px));
+  }
+
+  .site-navigation.is-sticky .menu-button {
+    width: 10.3125rem;
+    height: 8rem;
+    flex-basis: 10.3125rem;
+    transform: translateX(calc(5.15625rem - 24px));
+  }
+
+  .nav-links {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    display: flex;
+    width: 52rem;
+    height: 100%;
+    align-items: stretch;
+    justify-content: space-between;
+    transform: translateX(-50%);
+    color: #fff;
+    font-family: "Figtree", Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(13.5px, 1.24rem, 14.9px);
+    white-space: nowrap;
+  }
+
+  .menu-icon {
+    width: 3rem;
+    max-width: none;
+  }
+
+  .hero {
+    height: 59.8rem;
+    min-height: 0;
+    background: var(--cream);
+    color: #111;
+  }
+
+  .hero-texture {
+    right: auto;
+    /* Extend the burgundy field behind the hero photo as the content shifts inward. */
+    width: calc(47.3rem + max(0px, calc(50% - 80rem)));
+    background-position: left center;
+    background-size: 100% 100%;
+  }
+
+  .hero-content {
+    display: flex;
+    width: min(110.08rem, calc(100% - 2rem));
+    /* Center the image and copy between the navigation and benefit cards. */
+    height: 100%;
+    min-height: 0;
+    align-items: center;
+    flex-direction: row;
+    /* Keep the 1920px composition in place, then center it on wider screens. */
+    margin-left: max(0px, calc(50% - 80rem));
+    padding: 0;
+  }
+
+  .hero-image-frame {
+    width: 40.4%;
+    max-width: none;
+    margin-left: 19.9%;
+    aspect-ratio: 0.923;
+  }
+
+  .photo-border {
+    top: 6.1%;
+    left: 0;
+    width: 76.5%;
+    height: 93.9%;
+    border-width: 0.375rem;
+  }
+
+  .hero-photo {
+    top: 0;
+    left: 10.53%;
+    width: 89.47%;
+    height: 93%;
+    /* 27px icon, 17.5px from the corner at the 1920px reference width. */
+    --toggle-icon: 2.25rem;
+    --toggle-gap: 1.46rem;
+  }
+
+  .hero-copy {
+    display: flex;
+    width: 32.7%;
+    max-width: none;
+    /* Fits its content (34.2rem tall at 1920px) so it stays vertically centred. */
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4.375rem;
+    margin-left: 7%;
+    padding: 0;
+  }
+
+  .hero-heading {
+    /* The title's size. The script line is positioned relative to it, so the gap
+       between the two keeps the same proportions as the page narrows. */
+    --heading-size: clamp(73.479px, 7.037rem, 84.441px);
+    /* Box height and the space below it grow with the title (1920px proportions),
+       so the gap above the paragraph doesn't shrink faster than the artwork. */
+    height: calc(var(--heading-size) * 1.992);
+    /* Don't let the fixed-height column squeeze the heading box. */
+    flex-shrink: 0;
+    margin-bottom: calc(var(--heading-size) * 0.6213 - 4.375rem);
+  }
+
+  .heading-main {
+    position: absolute;
+    top: 0.125rem;
+    left: 0;
+    color: #111;
+    font-size: var(--heading-size);
+    letter-spacing: -0.03em;
+  }
+
+  .heading-script {
+    /* The transform centers this line on the chosen position below the main title. */
+    /* Proportions measured at 2560px wide, where --heading-size is 84.441px. */
+    top: calc(var(--heading-size) * 0.7105);
+    left: 0rem;
+    height: calc(var(--heading-size) * 1.4743);
+    transform: translateY(calc(var(--heading-size) * 0.5685 - 50%));
+  }
+
+  .hero-description {
+    align-self: stretch;
+    margin: 0;
+    color: #111;
+    font-size: 17px;
+    line-height: 2.2rem;
+  }
+
+  .cta-visual {
+    width: 248px;
+    max-width: 100%;
+    height: 58px;
+    max-height: none;
+  }
+
+  .cta-visual span {
+    margin-left: 2.1875rem;
+    font-size: clamp(14px, 1.21rem, 14.5px);
+  }
+
+  .cta-visual img {
+    width: 3rem;
+    max-width: none;
+  }
+
+  .latest-news {
+    display: flex;
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .latest-news-content {
+    height: auto;
+    min-height: 0;
+    margin-block: 0;
+    align-self: center;
+    /* Let the image and copy share a common top edge inside the centered row. */
+    align-items: stretch;
+  }
+
+  .latest-news-image-frame {
+    width: 40.4%;
+    max-width: none;
+    align-self: flex-start;
+    margin-left: 19.9%;
+  }
+
+  .latest-news-photo-border {
+    top: 7.2%;
+    width: 76.5%;
+    height: 91.4%;
+    border-width: 0.375rem;
+  }
+
+  .latest-news-image {
+    left: 10%;
+    width: 90%;
+    height: 90%;
+  }
+
+  .latest-news-copy {
+    width: 42%;
+    max-width: none;
+    height: auto;
+    gap: 4.375rem;
+    margin-left: 7%;
+    /* Stretch the copy to the row height and keep its CTA at the bottom edge. */
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .latest-news-heading-group {
+    gap: 1rem;
+  }
+
+  .latest-news-kicker {
+    font-size: clamp(1.15rem, 1.1vw, 1.35rem);
+  }
+
+  .latest-news-title {
+    font-size: clamp(4.267rem, 4.267vw, 7.037rem);
+  }
+
+  .latest-news-body {
+    gap: 2.5rem;
+  }
+
+  .latest-news-cta {
+    width: 42rem;
+    max-width: 100%;
+    height: 58px;
+  }
+
+  .latest-news-cta span {
+    margin-left: 2.1875rem;
+    font-size: clamp(14px, 1.21rem, 14.5px);
+  }
+
+  .latest-news-cta img {
+    width: 3rem;
+    max-width: none;
+  }
+
+  .benefit-grid {
+    width: min(97.58rem, calc(100% - 2rem));
+    min-height: 17.44rem;
+    margin-inline: auto;
+    flex-wrap: nowrap;
+  }
+
+  .benefit-card {
+    position: relative;
+    flex: 1 1 25%;
+    min-height: 17.44rem;
+    padding: 0 1.5rem;
+  }
+
+  .benefit-card:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .benefit-card:not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 1px;
+    height: 4.2rem;
+    transform: translateY(-50%);
+    background: var(--divider);
+    content: "";
+  }
+
+  .benefit-card:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .benefit-card h2 {
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+    font-size: clamp(21.333px, 2.074rem, 24.888px);
+  }
+
+  .benefit-card p {
+    font-size: clamp(13px, 1.2rem, 14.4px);
+    line-height: 1.4;
+  }
+
+  .testimonial-quote,
+  .testimonial-attribution {
+    line-height: 1.3;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Contact section and footer. Base rules are the mobile layout (one column,
+   vw units); the tablet and desktop rules further down switch to rem.
+   ------------------------------------------------------------------ */
+.contact {
+  /* Leave room under the sticky navigation when the Contact link scrolls here. */
+  scroll-margin-top: max(16.85vw, 56px);
+  /* Title size drives the "get in touch" script size, so they scale together. */
+  --contact-title-size: clamp(2.785rem, 12.444vw, 5.333rem);
+  --contact-text-size: clamp(14.5px, 4vw, 20px);
+  /* Spacing around the short divider lines between groups. */
+  --contact-gap-above-rule: clamp(18px, 5vw, 26px);
+  --contact-gap-below-rule: clamp(22px, 6vw, 32px);
+  --contact-gap-heading: clamp(14px, 3.6vw, 20px);
+  padding-block: 9.95vw 18vw;
+  background: var(--cream);
+  color: #111;
+}
+
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  padding-left: 8.6vw;
+}
+
+.contact-details {
+  width: 82.3vw;
+}
+
+/* Same kicker + serif title pairing as Latest News, aligned left. */
+.contact-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vw;
+}
+
+.contact-kicker {
+  color: var(--burgundy);
+  font-size: clamp(12px, 3.2vw, 17px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.contact-title {
+  position: relative;
+  /* Room for the script line that hangs below the main words. */
+  height: calc(var(--contact-title-size) * 1.68);
+  margin: 0;
+  font-weight: 400;
+}
+
+.contact-title-main {
+  display: block;
+  color: #111;
+  font-family: "Scheherazade-New", Georgia, serif;
+  font-size: var(--contact-title-size);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.contact-title-script {
+  position: absolute;
+  top: calc(var(--contact-title-size) * 0.87);
+  left: 0;
+  height: calc(var(--contact-title-size) * 1.03);
+  width: auto;
+  max-width: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: 100%;
+  margin-top: 8vw;
+  font-size: var(--contact-text-size);
+}
+
+.contact-block h3 {
+  margin: 0 0 var(--contact-gap-heading);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.contact-block p,
+.contact-link {
+  color: #111;
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+.contact-block address {
+  font-style: normal;
+}
+
+/* The short divider above every group except the first. */
+.contact-block-divided {
+  margin-top: var(--contact-gap-above-rule);
+}
+
+.contact-block-divided::before {
+  display: block;
+  width: clamp(120px, 38vw, 184px);
+  height: 2px;
+  margin-bottom: var(--contact-gap-below-rule);
+  background: #ddd5c6;
+  content: "";
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-link,
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.contact-link {
+  gap: 0.65em;
+  white-space: nowrap;
+}
+
+.contact-link:hover,
+.contact-link:focus-visible,
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--hover-accent);
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+/* Inline SVG icons: they take the text colour, so hover states recolour them. */
+.icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: inherit;
+}
+
+.contact-link .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  margin: 0;
+}
+
+.hours-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5em) auto;
+  line-height: 1.4;
+}
+
+.hours-list dt {
+  font-weight: 500;
+}
+
+.hours-list dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Map with an offset gold outline, like the photo frames above. */
+.contact-map-frame {
+  position: relative;
+  width: 72vw;
+  /* Start the map where the gold outline's left edge lines up with the text. */
+  margin: 10vw 0 5.5vw 6.55vw;
+  aspect-ratio: 583 / 514;
+}
+
+.contact-map-border {
+  position: absolute;
+  z-index: 0;
+  top: 5.8%;
+  left: -9.1%;
+  width: 88.2%;
+  height: 102.9%;
+  border: 2.4px solid #ddcca1;
+}
+
+.contact-map {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background: var(--card-sand);
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Footer */
+.site-footer {
+  background: #050505;
+  color: #fff;
+  font-size: clamp(12px, 3.3vw, 16px);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4vw;
+  padding: 7vw 8.6vw;
+}
+
+.footer-legal {
+  color: #fff;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.footer-legal-divider {
+  margin-inline: 0.5em;
+}
+
+/* On phones the two legal items stack, so the "|" between them is dropped. */
+@media (max-width: 874px) {
+  .footer-legal-divider {
+    display: none;
+  }
+
+  .footer-legal span:last-child {
+    display: block;
+  }
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li + li {
+  /* The thin vertical separator between links. */
+  margin-left: 1.2em;
+  padding-left: 1.2em;
+  border-left: 2px solid #333333;
+  line-height: 2.2;
+}
+
+.footer-link {
+  gap: 0.5em;
+  color: #fff;
+  font-weight: 500;
+}
+
+.footer-link .icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Tablet: the info stays on the left as ONE column (hours after Facebook), map on the right. */
+@media (min-width: 875px) and (max-width: 1279px) {
+  .contact {
+    scroll-margin-top: 8rem;
+    --contact-title-size: clamp(4.978rem, 5.926vw, 7.111rem);
+    --contact-text-size: 1.65rem;
+    --contact-gap-above-rule: 1.6rem;
+    --contact-gap-below-rule: 2rem;
+    --contact-gap-heading: 1.7rem;
+    padding-block: 7.6rem 12.7rem;
+  }
+
+  .contact-inner {
+    width: 87%;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-inline: auto;
+    padding-left: 0;
+  }
+
+  .contact-details {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .contact-heading-group {
+    gap: 0.8rem;
+  }
+
+  .contact-kicker {
+    font-size: 1.3rem;
+  }
+
+  .contact-info {
+    margin-top: 4.5rem;
+  }
+
+  .contact-block-divided::before {
+    width: 14.7rem;
+  }
+
+  .hours-list > div {
+    grid-template-columns: 11em auto;
+  }
+
+  .contact-map-frame {
+    width: 47%;
+    flex: 0 0 auto;
+    margin: 4rem 0 0;
+  }
+
+  .contact-map-border {
+    border-width: 3px;
+  }
+
+  .site-footer {
+    font-size: 1.3rem;
+  }
+
+  .footer-inner {
+    width: 87%;
+    min-height: 5.6rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: auto;
+    padding: 0;
+  }
+}
+
+/* Desktop: two info columns beside the map. */
+@media (min-width: 1280px) {
+  .contact {
+    scroll-margin-top: 8rem;
+    --contact-title-size: clamp(4.267rem, 4.267vw, 7.037rem);
+    --contact-text-size: clamp(13px, 1.25rem, 15px);
+    --contact-gap-above-rule: 1.6rem;
+    --contact-gap-below-rule: 2rem;
+    --contact-gap-heading: 1.7rem;
+    padding-block: 7.6rem 12.7rem;
+  }
+
+  .contact-inner {
+    width: min(105.7rem, calc(100% - 8rem));
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-inline: auto;
+    padding-left: 0;
+  }
+
+  .contact-details {
+    /* Takes the space left beside the map, so the hours never get squeezed. */
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    margin-right: 6.5rem;
+  }
+
+  .contact-heading-group {
+    gap: 1rem;
+  }
+
+  .contact-kicker {
+    font-size: clamp(1.15rem, 1.1vw, 1.35rem);
+  }
+
+  .contact-info {
+    /* The address column is as wide as its longest line; hours take the rest. */
+    grid-template-columns: max-content 1fr;
+    column-gap: 1.3rem;
+    margin-top: 4.5rem;
+  }
+
+  .contact-block-divided::before {
+    width: 14.7rem;
+  }
+
+  /* Hours sit in their own column here, so they don't need a divider. */
+  .contact-block-hours {
+    margin-top: 0;
+  }
+
+  .contact-block-hours::before {
+    display: none;
+  }
+
+  .hours-list > div {
+    /* Day column shrinks before the times ever have to wrap. */
+    grid-template-columns: min(11em, calc(100% - 8.6em)) auto;
+  }
+
+  .contact-map-frame {
+    width: 46.6rem;
+    flex: 0 0 auto;
+    margin: 4rem 0 0;
+  }
+
+  .contact-map-border {
+    border-width: 0.375rem;
+  }
+
+  .site-footer {
+    font-size: clamp(11.5px, 1.1rem, 13.5px);
+  }
+
+  .footer-inner {
+    width: min(105.7rem, calc(100% - 8rem));
+    min-height: clamp(48px, 4.65rem, 58px);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: auto;
+    padding: 0;
+  }
+}
+
+/* Entrance animations stay short and small so the page feels lively, not busy. */
+html.motion-ready [data-entrance]:not(.is-visible) {
+  opacity: 0;
+}
+
+html.motion-ready [data-entrance="fade-up"]:not(.is-visible) {
+  translate: 0 16px;
+}
+
+html.motion-ready [data-entrance="fade-down"]:not(.is-visible) {
+  translate: 0 -10px;
+}
+
+html.motion-ready [data-entrance="fade-left"]:not(.is-visible) {
+  translate: -14px 0;
+}
+
+html.motion-ready [data-entrance="scale-in"]:not(.is-visible) {
+  scale: 0.98;
+}
+
+html.motion-ready [data-entrance].is-visible {
+  animation-delay: var(--entrance-delay, 0ms);
+  animation-duration: 650ms;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.motion-ready [data-entrance="fade"].is-visible {
+  animation-name: entrance-fade;
+}
+
+html.motion-ready [data-entrance="fade-up"].is-visible {
+  animation-name: entrance-fade-up;
+}
+
+html.motion-ready [data-entrance="fade-down"].is-visible {
+  animation-name: entrance-fade-down;
+}
+
+html.motion-ready [data-entrance="fade-left"].is-visible {
+  animation-name: entrance-fade-left;
+}
+
+html.motion-ready [data-entrance="scale-in"].is-visible {
+  animation-name: entrance-scale-in;
+}
+
+/* Draw the active-page rule after the navigation links have appeared. */
+html.motion-ready .nav-links .is-current::before {
+  width: 0;
+  opacity: 0;
+}
+
+html.motion-ready .nav-links.is-visible .is-current::before {
+  animation: home-indicator-draw 450ms ease-out
+    calc(var(--entrance-delay, 0ms) + 300ms) both;
+}
+
+@keyframes entrance-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes entrance-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes entrance-fade-down {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes entrance-fade-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes entrance-scale-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes home-indicator-draw {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+
+  to {
+    width: 8rem;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-entrance] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    animation: none;
+  }
+
+  html.motion-ready .nav-links .is-current::before {
+    width: 8rem;
+    opacity: 1;
+    animation: none;
+  }
+
+  .pause-toggle,
+  .hero-portrait,
+  .site-navigation,
+  .site-logo,
+  .nav-links > span,
+  .nav-links > a,
+  .menu-icon,
+  .cta-visual {
+    transition: none;
+  }
+
+  .cta-visual img {
+    transition: none;
+  }
+
+  .testimonials,
+  .testimonial-quote {
+    transition: none;
+  }
+
+  .cta-visual:hover img {
+    transform: translateY(-50%);
+  }
+}
+

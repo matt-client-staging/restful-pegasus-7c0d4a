@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Northern Smiles Dental Hygiene Clinic</title>
+    <!-- Staging only: remove this directive before the public launch. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/hero-bg.png"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./clinic-hours.js" defer></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <!-- Icon shapes, copied from the files in assets/ (pause, play, phone, email,
+         facebook). They live in the page rather than loading as files so they also
+         show when index.html is opened straight from a folder. If you edit one of
+         those asset files, paste the new shape in here too. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="icon-pause" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-miterlimit="10">
+        <path d="M0.9375 7.5a6.5625 6.5625 0 1 0 13.125 0 6.5625 6.5625 0 1 0 -13.125 0" />
+        <path d="m9.2875 4.518750000000001 0 5.9624999999999995" />
+        <path d="m5.7125 10.48125 0 -5.9624999999999995" />
+      </symbol>
+      <symbol id="icon-play" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-miterlimit="10">
+        <path d="M0.9375 7.5a6.5625 6.5625 0 1 0 13.125 0 6.5625 6.5625 0 1 0 -13.125 0" />
+        <path d="m11.08125 7.5 -5.36875 2.9812499999999997 0 -5.9624999999999995L11.08125 7.5z" />
+      </symbol>
+      <symbol id="icon-phone" viewBox="-1.5 -1.5 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m26.506875 33.1875 0.015 0a6.04875 6.04875 0 0 0 7.52625 -0.826875l0.8475 -0.8456250000000001a2.0175 2.0175 0 0 0 0 -2.8518749999999997l-3.5625 -3.5625a2.0175 2.0175 0 0 0 -2.8518749999999997 0h0a2.019375 2.019375 0 0 1 -2.8537500000000002 0l-5.703749999999999 -5.705625a2.0175 2.0175 0 0 1 0 -2.8518749999999997h0a2.0175 2.0175 0 0 0 0 -2.8518749999999997l-3.5625 -3.5625A2.0175 2.0175 0 0 0 13.5 10.125l-0.8475 0.8456250000000001a6.054375 6.054375 0 0 0 -0.825 7.528124999999999l0 0.013125a54.6375 54.6375 0 0 0 14.679375 14.675625Z" />
+        <path d="M39.375 35.1825a21.095625 21.095625 0 1 0 -16.875 8.4375c8.28375 0 12.08625 -4.005 9.778125 -10.020000000000001" />
+      </symbol>
+      <symbol id="icon-email" viewBox="-1.5 -1.5 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.40625 22.5a21.09375 21.09375 0 1 0 42.1875 0 21.09375 21.09375 0 1 0 -42.1875 0Z" />
+        <path d="M28.125 33.839999999999996A12.658125 12.658125 0 1 1 35.15625 22.5" />
+        <path d="M16.875 22.5a5.625 5.625 0 1 0 11.25 0 5.625 5.625 0 1 0 -11.25 0Z" />
+        <path d="M28.125 22.5v2.109375a3.515625 3.515625 0 0 0 7.03125 0V22.5" />
+      </symbol>
+      <symbol id="icon-facebook" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M5 1a4 4 0 0 0 -4 4v14a4 4 0 0 0 4 4h14a4 4 0 0 0 4 -4V5a4 4 0 0 0 -4 -4H5Zm4.682 6.273A3.273 3.273 0 0 1 12.954 4h2.91c0.2 0 0.363 0.163 0.363 0.364v2.909c0 0.2 -0.163 0.363 -0.363 0.363h-1.455a1.09 1.09 0 0 0 -1.09 1.091v1.091h2.545a0.364 0.364 0 0 1 0.352 0.452l-0.727 2.91a0.363 0.363 0 0 1 -0.353 0.274h-1.818v6.182a0.364 0.364 0 0 1 -0.364 0.364h-2.909a0.364 0.364 0 0 1 -0.363 -0.364v-6.181H7.864a0.364 0.364 0 0 1 -0.364 -0.364v-2.91c0 -0.2 0.163 -0.363 0.364 -0.363h1.818V7.273Z" />
+      </symbol>
+    </svg>
+
+    <!-- The statement banner stays in normal flow while the navigation can stick. -->
+    <header class="site-header">
+      <div
+        class="hours-bar"
+        role="group"
+        aria-label="Clinic status and hours"
+      >
+        <span id="clinic-status" aria-live="polite" aria-atomic="true">
+          CHECKING HOURS
+        </span>
+        <span class="hours-divider" aria-hidden="true"></span>
+        <span id="clinic-hours">TODAY'S HOURS</span>
+      </div>
+    </header>
+
+    <nav class="site-navigation" aria-label="Main navigation">
+      <img
+        class="site-logo"
+        src="./assets/northernsmiles_logo_transparent.png"
+        alt="Northern Smiles Dental Hygiene Clinic"
+        data-entrance="fade-left"
+        data-entrance-on-load
+      />
+
+      <!-- These are visual labels for now; links will be added later. -->
+      <div
+        class="nav-links"
+        data-entrance="fade-up"
+        data-entrance-on-load
+      >
+        <span class="is-current">HOME</span>
+        <span>SERVICES</span>
+        <span>OUR STAFF</span>
+        <span>ORAL HEALTH FACTS</span>
+        <a href="#contact">CONTACT</a>
+      </div>
+
+      <!-- The menu button has an accessible target; its toggle action will be added later. -->
+      <button
+        class="menu-button"
+        type="button"
+        aria-label="Open navigation menu"
+        data-entrance="fade"
+        data-entrance-on-load
+      >
+        <svg class="menu-icon" viewBox="0 0 355.65 272.17" aria-hidden="true" focusable="false">
+          <rect width="355.65" height="33.04" fill="currentColor" />
+          <rect y="119.57" width="355.65" height="33.04" fill="currentColor" />
+          <rect x="89.57" y="239.13" width="266.09" height="33.04" fill="currentColor" />
+        </svg>
+      </button>
+    </nav>
+
+    <main>
+      <!-- Hero: the image, background texture, headline, copy, and visual CTA. -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-texture" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <div
+            class="hero-image-frame"
+            data-entrance="scale-in"
+            data-entrance-on-load
+          >
+            <div class="photo-border" aria-hidden="true"></div>
+
+            <!-- This box is the photo itself; the slides and pause button sit inside it. -->
+            <div class="hero-photo">
+              <!-- Screen readers hear one description for whichever slide is showing. -->
+              <div
+                class="hero-slides"
+                role="img"
+                aria-label="Northern Smiles dental hygienist"
+              >
+                <img
+                  class="hero-portrait is-top"
+                  src="./assets/home-portrait.png"
+                  loading="eager"
+                  fetchpriority="high"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="hero-portrait is-under"
+                  src="./assets/home_slide_img_2.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </div>
+
+              <!-- Hidden until the script confirms the slideshow is running. -->
+              <button
+                class="pause-toggle slideshow-toggle"
+                type="button"
+                aria-label="Pause photo slideshow"
+                hidden
+              >
+                <svg class="slideshow-icon is-pause" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
+                <svg class="slideshow-icon is-play" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <h1
+              class="hero-heading"
+              id="hero-heading"
+              data-entrance="fade-up"
+              data-entrance-on-load
+            >
+              <span class="heading-main">Healthy smiles</span>
+              <picture>
+                <source
+                  media="(max-width: 874px)"
+                  srcset="./assets/everyvisit-mobile.svg"
+                />
+                <img
+                  class="heading-script"
+                  src="./assets/everyvisit.svg"
+                  alt="every visit."
+                />
+              </picture>
+            </h1>
+
+            <p
+              class="hero-description"
+              data-entrance="fade-up"
+              data-entrance-on-load
+            >
+              Your independent <strong>dental hygiene practice</strong> in
+              <strong>Chelmsford</strong>, proudly providing friendly,
+              compassionate, family-focused care where every visit ends with a
+              smile!
+            </p>
+
+            <!-- A styled, non-clickable placeholder for the future contact link. -->
+            <div
+              class="cta-visual"
+              aria-label="Get in touch"
+              data-entrance="fade-up"
+              data-entrance-on-load
+            >
+              <span>GET IN TOUCH</span>
+              <img src="./assets/arrow-right.svg" alt="" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Four short benefits sit directly below the hero. -->
+      <section class="benefits" aria-label="Why choose Northern Smiles">
+        <div class="benefit-grid">
+          <article class="benefit-card" data-entrance="fade-up">
+            <h2>Prevention Is Key</h2>
+            <p>Promote optimal oral<br>health through routine<br>dental hygiene cleanings.</p>
+          </article>
+
+          <article class="benefit-card" data-entrance="fade-up">
+            <h2>Family-Focused Care</h2>
+            <p>Comfort and care<br>for every family<br>member.</p>
+          </article>
+
+          <article class="benefit-card" data-entrance="fade-up">
+            <h2>Flexible Scheduling</h2>
+            <p>Evening hours and a team of<br>experienced hygienists making<br>it easier for family bookings.</p>
+          </article>
+
+          <article class="benefit-card" data-entrance="fade-up">
+            <h2>Every Plan Accepted</h2>
+            <p>NIHB, CDCP, ODSP,<br>Healthy Smiles Ontario,<br>and private insurances.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Latest News repeats the hero's two-column layout with a landscape photo. -->
+      <section class="latest-news" aria-labelledby="latest-news-title">
+        <div class="hero-content latest-news-content">
+          <div
+            class="latest-news-image-frame"
+            data-entrance="scale-in"
+          >
+            <div class="latest-news-photo-border" aria-hidden="true"></div>
+            <img
+              class="latest-news-image"
+              src="./assets/placeholder.png"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="latest-news-copy">
+            <div class="latest-news-heading-group" data-entrance="fade-up">
+              <span class="latest-news-kicker">LATEST NEWS</span>
+              <h2 class="latest-news-title" id="latest-news-title">
+                Christmas Hours
+              </h2>
+            </div>
+
+            <div class="latest-news-body" data-entrance="fade-up">
+              <p>
+                Northern Smiles Dental Hygiene Clinic will be
+                <strong>closed from December 24th to December 27th.</strong>
+                We’ll reopen and
+                <strong>resume regular hours on Monday, December 28th.</strong>
+              </p>
+              <p>
+                If you’d like to schedule an appointment or have any questions
+                during this time, please feel free to leave a message—our team
+                will get back to you as soon as possible once we return.
+              </p>
+            </div>
+
+            <!-- Keep the same visual CTA treatment; link behavior can be added later. -->
+            <div
+              class="cta-visual latest-news-cta"
+              aria-label="Follow us on Facebook for more updates"
+              data-entrance="fade-up"
+            >
+              <span>FOLLOW US ON FACEBOOK FOR MORE UPDATES</span>
+              <img src="./assets/arrow-right.svg" alt="" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Patient reviews rotate between three soft background colors. -->
+      <section
+        class="testimonials"
+        id="testimonial-carousel"
+        aria-label="Patient testimonials"
+        aria-roledescription="carousel"
+      >
+        <div class="testimonial-content" data-entrance="fade-up">
+          <img
+            class="testimonial-quotation-mark"
+            src="./assets/quotation_marks.png"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <div class="testimonial-quote-stage">
+            <blockquote
+              class="testimonial-quote is-active"
+              data-background="#d8e3cf"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="1 of 3"
+            >
+              “I love the staff, they are always very accommodating to my
+              schedule. I won’t go anywhere else to get my teeth cleaned. Nat
+              and her team are excellent!”
+            </blockquote>
+
+            <blockquote
+              class="testimonial-quote"
+              data-background="#CFE3DE"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="2 of 3"
+              aria-hidden="true"
+            >
+              “Friendliest, most professional and comfortable dental hygiene
+              clinic.”
+            </blockquote>
+
+            <blockquote
+              class="testimonial-quote"
+              data-background="#E3D5CF"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="3 of 3"
+              aria-hidden="true"
+            >
+              “Had a great hygienist today. Thanks Mel!”
+            </blockquote>
+          </div>
+
+          <div class="testimonial-footer">
+            <span class="testimonial-attribution">– Patient review</span>
+
+            <!-- Hidden until the script confirms the quotes are rotating. -->
+            <button
+              class="pause-toggle testimonial-toggle"
+              type="button"
+              aria-label="Pause testimonials"
+              hidden
+            >
+              <svg class="slideshow-icon is-pause" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
+              <svg class="slideshow-icon is-play" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact: clinic details on the left, the Google map on the right. -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner">
+          <div class="contact-details">
+            <div class="contact-heading-group" data-entrance="fade-up">
+              <span class="contact-kicker">CONTACT US</span>
+              <h2 class="contact-title" id="contact-title">
+                <span class="contact-title-main">Need more info?</span>
+                <img
+                  class="contact-title-script"
+                  src="./assets/getintouch.svg"
+                  alt="get in touch."
+                />
+              </h2>
+            </div>
+
+            <div class="contact-info" data-entrance="fade-up">
+              <div class="contact-column">
+                <div class="contact-block">
+                  <h3>Clinic address</h3>
+                  <address>
+                    <p>3454 Errington Ave #3</p>
+                    <p>Chelmsford, ON P0M 1L0</p>
+                  </address>
+                </div>
+
+                <div class="contact-block contact-block-divided">
+                  <h3>Contact info</h3>
+                  <ul class="contact-list">
+                    <li>
+                      <a class="contact-link" href="tel:+17058551515">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>
+                        (705) 855-1515
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        class="contact-link"
+                        href="mailto:info@northernsmilesdh.ca"
+                      >
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-email"></use></svg>
+                        info@northernsmilesdh.ca
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="contact-block contact-block-divided">
+                  <h3>Facebook</h3>
+                  <ul class="contact-list">
+                    <li>
+                      <!-- No href yet: add the clinic's Facebook page URL here. -->
+                      <a class="contact-link">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-facebook"></use></svg>
+                        Northern Smiles Dental Hygiene Clinic
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="contact-column">
+                <div class="contact-block contact-block-divided contact-block-hours">
+                  <h3>Clinic hours</h3>
+                  <!-- Filled in by script.js from clinic-hours.js. -->
+                  <dl class="hours-list" id="contact-hours"></dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-map-frame" data-entrance="scale-in">
+            <div class="contact-map-border" aria-hidden="true"></div>
+            <div class="contact-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2742.4252196304983!2d-81.19837179999999!3d46.5788307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4d2fb15e1c389b3b%3A0x34907f396353d505!2sNorthern%20Smiles%20Dental%20Hygiene%20Clinic!5e0!3m2!1sen!2sca!4v1795973365542!5m2!1sen!2sca"
+                title="Map showing Northern Smiles Dental Hygiene Clinic"
+                width="800"
+                height="600"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-legal">
+          © 2026 Northern Smiles Dental Hygiene Clinic
+          <span class="footer-legal-divider" aria-hidden="true">|</span>
+          <!-- Plain text until a privacy policy page exists. -->
+          <span>Privacy Policy</span>
+        </p>
+
+        <ul class="footer-links">
+          <li>
+            <a class="footer-link" href="tel:+17058551515">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>Phone
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href="mailto:info@northernsmilesdh.ca">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-email"></use></svg>Email
+            </a>
+          </li>
+          <li>
+            <!-- No href yet: add the clinic's Facebook page URL here. -->
+            <a class="footer-link">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-facebook"></use></svg>Facebook
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
