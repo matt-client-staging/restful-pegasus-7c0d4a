@@ -7,6 +7,16 @@
 }
 
 @font-face {
+  /* Tighten text selection around the main headings while preserving the baseline. */
+  font-family: "Scheherazade-New Heading";
+  src: url("./fonts/Scheherazade-New-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  ascent-override: 86%;
+  descent-override: 21.4%;
+}
+
+@font-face {
   font-family: "Scheherazade-New";
   src: url("./fonts/Scheherazade-New-500.ttf") format("truetype");
   font-weight: 500;
@@ -684,7 +694,7 @@ html:has(.site-menu[open]) {
   z-index: 1;
   display: block;
   color: #fff;
-  font-family: "Scheherazade-New", Georgia, serif;
+  font-family: "Scheherazade-New Heading", Georgia, serif;
   font-size: clamp(52.146px, 16.509vw, 137.477px);
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -717,7 +727,7 @@ html:has(.site-menu[open]) {
 }
 
 .hero-description strong {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .cta-visual {
@@ -824,7 +834,7 @@ html:has(.site-menu[open]) {
 .latest-news-title {
   margin: 0;
   color: #111;
-  font-family: "Scheherazade-New", Georgia, serif;
+  font-family: "Scheherazade-New Heading", Georgia, serif;
   font-size: clamp(2.785rem, 12.444vw, 5.333rem);
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -1702,7 +1712,7 @@ html:has(.site-menu[open]) {
 .contact-title-main {
   display: block;
   color: #111;
-  font-family: "Scheherazade-New", Georgia, serif;
+  font-family: "Scheherazade-New Heading", Georgia, serif;
   font-size: var(--contact-title-size);
   font-weight: 400;
   letter-spacing: -0.03em;
