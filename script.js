@@ -249,7 +249,7 @@ if (testimonialSection && testimonialSlides.length > 1) {
     if (testimonialToggle) {
       testimonialToggle.hidden = false;
 
-      testimonialToggle.addEventListener("click", () => {
+      function toggleTestimonialRotation() {
         testimonialsPaused = !testimonialsPaused;
         testimonialToggle.classList.toggle("is-paused", testimonialsPaused);
         testimonialToggle.setAttribute(
@@ -262,7 +262,9 @@ if (testimonialSection && testimonialSlides.length > 1) {
         } else {
           scheduleTestimonialRotation(1500);
         }
-      });
+      }
+
+      testimonialSection.addEventListener("click", toggleTestimonialRotation);
     }
   }
 }
@@ -384,7 +386,7 @@ if (heroFrame && heroSlides && portraits?.length === 2) {
     if (slideshowToggle) {
       slideshowToggle.hidden = false;
 
-      slideshowToggle.addEventListener("click", () => {
+      function toggleHeroSlideshow() {
         isPaused = !isPaused;
         slideshowToggle.classList.toggle("is-paused", isPaused);
         slideshowToggle.setAttribute(
@@ -398,7 +400,9 @@ if (heroFrame && heroSlides && portraits?.length === 2) {
         } else if (!isFading) {
           scheduleNextSlide(resumeDelay);
         }
-      });
+      }
+
+      heroFrame.addEventListener("click", toggleHeroSlideshow);
     }
 
     // Start the slide timer only after the initial portrait is decoded.
@@ -423,4 +427,72 @@ if (statementBanner && navigation) {
   window.addEventListener("scroll", updateStickyNavigation, { passive: true });
   window.addEventListener("resize", updateStickyNavigation);
   updateStickyNavigation();
+}
+
+const menuButton = document.querySelector(".menu-button");
+const siteMenu = document.querySelector("#site-menu");
+
+if (menuButton && siteMenu) {
+  const menuScroll = siteMenu.querySelector(".site-menu-scroll");
+
+  menuButton.addEventListener("click", () => {
+    siteMenu.showModal();
+    menuButton.setAttribute("aria-expanded", "true");
+    menuScroll.scrollTop = 0;
+    // Establish the offscreen position before starting the entrance transition.
+    siteMenu.getBoundingClientRect();
+    siteMenu.classList.add("is-open");
+  });
+
+  async function closeSiteMenu(destination) {
+    if (!siteMenu.classList.contains("is-open")) return;
+
+    siteMenu.classList.remove("is-open");
+    // Keep the modal in the top layer until the exit transition finishes.
+    await Promise.allSettled(
+      siteMenu.getAnimations().map((animation) => animation.finished)
+    );
+    siteMenu.close();
+    menuButton.setAttribute("aria-expanded", "false");
+
+    if (destination) {
+      if (window.location.hash === `#${destination.id}`) {
+        destination.scrollIntoView();
+      } else {
+        window.location.hash = destination.id;
+      }
+      destination.focus({ preventScroll: true });
+    }
+  }
+
+  siteMenu.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeSiteMenu();
+  });
+
+  siteMenu.addEventListener("click", (event) => {
+    if (event.target.closest("[data-menu-close]")) {
+      closeSiteMenu();
+      return;
+    }
+
+    if (
+      event.target === siteMenu &&
+      event.clientY >= siteMenu.getBoundingClientRect().bottom
+    ) {
+      closeSiteMenu();
+      return;
+    }
+
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+
+    const destination = document.getElementById(link.hash.slice(1));
+    if (!destination) return;
+
+    event.preventDefault();
+    closeSiteMenu(destination);
+  });
 }

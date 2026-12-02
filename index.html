@@ -17,11 +17,16 @@
     <script src="./script.js" defer></script>
   </head>
   <body>
-    <!-- Icon shapes, copied from the files in assets/ (pause, play, phone, email,
-         facebook). They live in the page rather than loading as files so they also
-         show when index.html is opened straight from a folder. If you edit one of
-         those asset files, paste the new shape in here too. -->
+    <!-- Symbols use the shapes from assets/ and support recoloring when opened from a folder. -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="icon-menu" viewBox="0 0 355.65 272.17" fill="currentColor">
+        <rect width="355.65" height="33.04" />
+        <rect y="119.57" width="355.65" height="33.04" />
+        <rect x="89.57" y="239.13" width="266.09" height="33.04" />
+      </symbol>
+      <symbol id="icon-menu-close" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+      </symbol>
       <symbol id="icon-pause" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-miterlimit="10">
         <path d="M0.9375 7.5a6.5625 6.5625 0 1 0 13.125 0 6.5625 6.5625 0 1 0 -13.125 0" />
         <path d="m9.2875 4.518750000000001 0 5.9624999999999995" />
@@ -47,7 +52,7 @@
     </svg>
 
     <!-- The statement banner stays in normal flow while the navigation can stick. -->
-    <header class="site-header">
+    <header class="site-header" id="home" tabindex="-1">
       <div
         class="hours-bar"
         role="group"
@@ -70,34 +75,94 @@
         data-entrance-on-load
       />
 
-      <!-- These are visual labels for now; links will be added later. -->
       <div
         class="nav-links"
         data-entrance="fade-up"
         data-entrance-on-load
       >
-        <span class="is-current">HOME</span>
+        <a class="is-current" href="#home" aria-current="page">HOME</a>
         <span>SERVICES</span>
-        <span>OUR STAFF</span>
+        <span>OUR TEAM</span>
         <span>ORAL HEALTH FACTS</span>
         <a href="#contact">CONTACT</a>
       </div>
 
-      <!-- The menu button has an accessible target; its toggle action will be added later. -->
       <button
         class="menu-button"
         type="button"
         aria-label="Open navigation menu"
+        aria-controls="site-menu"
+        aria-expanded="false"
+        aria-haspopup="dialog"
         data-entrance="fade"
         data-entrance-on-load
       >
-        <svg class="menu-icon" viewBox="0 0 355.65 272.17" aria-hidden="true" focusable="false">
-          <rect width="355.65" height="33.04" fill="currentColor" />
-          <rect y="119.57" width="355.65" height="33.04" fill="currentColor" />
-          <rect x="89.57" y="239.13" width="266.09" height="33.04" fill="currentColor" />
-        </svg>
+        <svg class="menu-icon" viewBox="0 0 355.65 272.17" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
       </button>
     </nav>
+
+    <dialog class="site-menu" id="site-menu" aria-labelledby="site-menu-title">
+      <button class="site-menu-close" type="button" data-menu-close autofocus>
+        Close menu
+        <svg class="site-menu-close-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#icon-menu-close"></use></svg>
+      </button>
+
+      <nav class="site-menu-scroll" aria-label="Site menu">
+        <h2 class="site-menu-title">
+          <button class="site-menu-title-button" type="button" data-menu-close aria-label="Menu (close)">
+            <svg class="site-menu-icon" viewBox="0 0 355.65 272.17" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
+            <span id="site-menu-title">Menu</span>
+          </button>
+        </h2>
+
+        <ul class="site-menu-groups">
+          <li>
+            <a class="site-menu-page" href="#home" aria-current="page">
+              Home
+            </a>
+            <ul class="site-menu-sections">
+              <li><a href="#latest-news">Latest News</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </li>
+          <!-- The disabled entries below are temporary. Add their page or section URLs
+               and remove role and aria-disabled when each destination is ready. -->
+          <li>
+            <a class="site-menu-page" role="link" aria-disabled="true">
+              Services
+            </a>
+            <ul class="site-menu-sections">
+              <li><a role="link" aria-disabled="true">Cleaning &amp; Care</a></li>
+              <li><a role="link" aria-disabled="true">Cosmetics &amp; Protection</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="site-menu-page" role="link" aria-disabled="true">
+              Our Team
+            </a>
+            <ul class="site-menu-sections">
+              <li><a role="link" aria-disabled="true">Founder</a></li>
+              <li><a role="link" aria-disabled="true">About Our Team</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="site-menu-page" role="link" aria-disabled="true">
+              Oral Health Facts
+            </a>
+            <ul class="site-menu-sections">
+              <li><a role="link" aria-disabled="true">Page Section Alpha</a></li>
+              <li><a role="link" aria-disabled="true">Page Section Bravo</a></li>
+              <li><a role="link" aria-disabled="true">Page Section Charlie</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="site-menu-page" href="#contact">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </dialog>
 
     <main>
       <!-- Hero: the image, background texture, headline, copy, and visual CTA. -->
@@ -221,7 +286,7 @@
       </section>
 
       <!-- Latest News repeats the hero's two-column layout with a landscape photo. -->
-      <section class="latest-news" aria-labelledby="latest-news-title">
+      <section class="latest-news" id="latest-news" tabindex="-1" aria-labelledby="latest-news-title">
         <div class="hero-content latest-news-content">
           <div
             class="latest-news-image-frame"
@@ -343,7 +408,7 @@
       </section>
 
       <!-- Contact: clinic details on the left, the Google map on the right. -->
-      <section class="contact" id="contact" aria-labelledby="contact-title">
+      <section class="contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
         <div class="contact-inner">
           <div class="contact-details">
             <div class="contact-heading-group" data-entrance="fade-up">

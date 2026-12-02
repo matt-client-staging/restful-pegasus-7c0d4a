@@ -22,6 +22,13 @@
 
 @font-face {
   font-family: "Switzer";
+  src: url("./fonts/Switzer-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
   src: url("./fonts/Switzer-Medium.otf") format("opentype");
   font-weight: 500;
   font-display: swap;
@@ -260,6 +267,267 @@ img {
 .site-navigation.is-sticky .menu-button:hover .menu-icon,
 .site-navigation.is-sticky .menu-button:focus-visible .menu-icon {
   color: #774243;
+}
+
+.site-menu {
+  --menu-control-bg: #cec9be;
+  --menu-section-color: #5b564d;
+  --menu-gutter: clamp(20px, 7.3vw, 46px);
+  --menu-page-inset-end: clamp(13px, 2.5vw, 18px);
+  --menu-page-inset-start: calc((clamp(24px, 3.7vw, 32px) + var(--menu-page-inset-end)) / 2);
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100dvw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--card-sand);
+  color: #000;
+  transform: translateX(100%);
+  transition: transform 320ms ease-in-out;
+}
+
+.site-menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-menu.is-open {
+  transform: translate(0);
+}
+
+.site-menu::backdrop {
+  background: transparent;
+}
+
+html:has(.site-menu[open]) {
+  overflow: hidden;
+}
+
+.site-menu-close {
+  display: flex;
+  width: 100%;
+  min-height: clamp(44px, 7dvh, 56px);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 2.1vw, 13px);
+  padding: 2px clamp(12px, 2.4vw, 16px);
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: 400 clamp(16px, 3vw, 19px)/1.2 "Switzer", Arial, sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.site-menu-close:hover {
+  color: var(--hover-accent);
+}
+
+.site-menu-close-icon {
+  width: clamp(34px, 7dvh, 42px);
+  height: auto;
+}
+
+.site-menu-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.site-menu-title {
+  display: flex;
+  min-height: clamp(54px, 9.75dvh, 84px);
+  align-items: center;
+  margin: 0;
+  padding-inline: var(--menu-gutter);
+  border-bottom: 2px solid var(--menu-control-bg);
+  font: 500 clamp(46px, 10vw, 66px)/1 "Scheherazade-New", Georgia, serif;
+}
+
+.site-menu-title-button {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 4.6vw, 32px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-menu-icon {
+  display: block;
+  width: auto;
+  height: 0.56em;
+  flex: 0 0 auto;
+  margin-top: 0.04em;
+  color: #000;
+}
+
+.site-menu-groups,
+.site-menu-sections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Give taller phones more space above and between groups. */
+  gap: clamp(8px, calc(5dvh - 22px), 28px);
+  padding: clamp(9px, calc(6dvh - 25px), 38px) var(--menu-gutter) clamp(8px, 1.4dvh, 18px);
+}
+
+.site-menu-groups > li {
+  width: min(100%, 412px);
+}
+
+.site-menu-page,
+.site-menu-sections {
+  padding-inline: var(--menu-page-inset-start) var(--menu-page-inset-end);
+}
+
+.site-menu-page {
+  display: flex;
+  min-height: clamp(44px, 6.5dvh, 52px);
+  align-items: center;
+  padding-block: 6px;
+  background: var(--menu-control-bg);
+  color: #000;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.site-menu-page[aria-current="page"],
+.site-menu-page:not([aria-current="page"]):is(:hover, :focus-visible) {
+  background: var(--burgundy);
+  color: #fff;
+}
+
+.site-menu-sections {
+  margin-top: clamp(3px, calc(2.2dvh - 10px), 12px);
+}
+
+.site-menu-sections a {
+  display: inline-flex;
+  min-height: clamp(24px, 3.8dvh, 34px);
+  align-items: center;
+  color: var(--menu-section-color);
+  font-size: clamp(15px, 3.8vw, 18px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.site-menu-sections a:is(:hover, :focus-visible) {
+  color: var(--burgundy);
+}
+
+.site-menu :is(button, a):focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+.site-menu .site-menu-close:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (min-width: 875px) {
+  .site-menu {
+    --menu-gutter: 6.1vw;
+    --menu-page-inset-end: clamp(12px, 0.8vw, 20px);
+    width: 100%;
+    height: auto;
+    max-height: 84dvh;
+    transform: translateY(-100%);
+  }
+
+  .site-menu-close {
+    min-height: clamp(48px, 2.45vw, 64px);
+    justify-content: center;
+    gap: 8px;
+    font-size: clamp(16px, 0.75vw, 19px);
+  }
+
+  .site-menu-close-icon {
+    width: clamp(28px, 1.4vw, 36px);
+  }
+
+  .site-menu-title {
+    min-height: clamp(112px, 6.6vw, 170px);
+    justify-content: center;
+    font-size: clamp(68px, 3.7vw, 94px);
+  }
+
+  .site-menu-title-button {
+    gap: clamp(24px, 1.8vw, 46px);
+  }
+
+  .site-menu-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 2.9vw, 75px);
+    padding-block: clamp(30px, 2.15vw, 55px) clamp(36px, 2.55vw, 65px);
+  }
+
+  .site-menu-groups > li {
+    width: auto;
+  }
+
+  .site-menu-page {
+    min-height: clamp(46px, 2.55vw, 65px);
+    font-size: clamp(18px, 1.1vw, 28px);
+  }
+
+  .site-menu-sections {
+    margin-top: clamp(12px, 0.69vw, 18px);
+  }
+
+  .site-menu-sections a {
+    min-height: clamp(34px, 1.72vw, 44px);
+    font-size: clamp(16px, 0.94vw, 24px);
+  }
+}
+
+/* Leave room for the longest page title while Figtree loads. */
+@media (min-width: 1480px) {
+  .site-menu-groups {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Keep menu destinations clear of the sticky navigation. */
+#latest-news,
+#contact {
+  scroll-margin-top: max(16.85vw, 56px);
+}
+
+@media (min-width: 875px) {
+  #latest-news,
+  #contact {
+    scroll-margin-top: 8rem;
+  }
+
+  /* The navigation shrinks as the first jump from the top enters sticky mode. */
+  .site-navigation:not(.is-sticky) ~ main :is(#latest-news, #contact) {
+    scroll-margin-top: 10.3125rem;
+  }
 }
 
 .hero {
@@ -1387,8 +1655,6 @@ img {
    vw units); the tablet and desktop rules further down switch to rem.
    ------------------------------------------------------------------ */
 .contact {
-  /* Leave room under the sticky navigation when the Contact link scrolls here. */
-  scroll-margin-top: max(16.85vw, 56px);
   /* Title size drives the "get in touch" script size, so they scale together. */
   --contact-title-size: clamp(2.785rem, 12.444vw, 5.333rem);
   --contact-text-size: clamp(14.5px, 4vw, 20px);
@@ -1667,7 +1933,6 @@ img {
 /* Tablet: the info stays on the left as ONE column (hours after Facebook), map on the right. */
 @media (min-width: 875px) and (max-width: 1279px) {
   .contact {
-    scroll-margin-top: 8rem;
     --contact-title-size: clamp(4.978rem, 5.926vw, 7.111rem);
     --contact-text-size: 1.65rem;
     --contact-gap-above-rule: 1.6rem;
@@ -1739,7 +2004,6 @@ img {
 /* Desktop: two info columns beside the map. */
 @media (min-width: 1280px) {
   .contact {
-    scroll-margin-top: 8rem;
     --contact-title-size: clamp(4.267rem, 4.267vw, 7.037rem);
     --contact-text-size: clamp(13px, 1.25rem, 15px);
     --contact-gap-above-rule: 1.6rem;
@@ -1973,6 +2237,10 @@ html.motion-ready .nav-links.is-visible .is-current::before {
   .nav-links > span,
   .nav-links > a,
   .menu-icon,
+  .site-menu,
+  .site-menu-close,
+  .site-menu-page,
+  .site-menu-sections a,
   .cta-visual {
     transition: none;
   }
